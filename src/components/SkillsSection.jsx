@@ -6,6 +6,7 @@ import htmlIcon from '../assets/svg/HTML5.svg'
 import javaIcon from '../assets/svg/Java.svg'
 import javascriptIcon from '../assets/svg/JavaScript.svg'
 import nodeIcon from '../assets/svg/Node.js.svg'
+import ollamaIcon from '../assets/svg/Ollama.svg'
 import openApiIcon from '../assets/svg/OpenAPI.svg'
 import oracleIcon from '../assets/svg/Oracle.svg'
 import postgresIcon from '../assets/svg/PostgresSQL.svg'
@@ -21,6 +22,7 @@ const skillIcons = {
   Java: javaIcon,
   JavaScript: javascriptIcon,
   'Node.js': nodeIcon,
+  Ollama: ollamaIcon,
   Oracle: oracleIcon,
   PostgreSQL: postgresIcon,
   'REST API': openApiIcon,
@@ -36,7 +38,7 @@ const skillGroups = [
   },
   {
     title: '백엔드 및 언어',
-    skills: ['Java', 'Spring', 'Node.js', 'REST API'],
+    skills: ['Java', 'Spring', 'Node.js', 'REST API', 'Ollama'],
   },
   {
     title: 'Database',

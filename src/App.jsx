@@ -4,13 +4,28 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { motion, useScroll, useTransform } from 'motion/react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { AboutSection } from './components/AboutSection'
-import { ProjectsSection } from './components/ProjectsSection'
+import { ProjectDetailPage } from './components/ProjectDetailPage'
+import { ProjectsSection, projects } from './components/ProjectsSection'
 import { SkillsSection } from './components/SkillsSection'
 import './App.css'
 
 function App() {
+  const route = useHashRoute()
+  const projectRoute = route.match(/^\/projects\/([^/]+)$/)
+  const selectedProject = projectRoute
+    ? projects.find((project) => project.slug === projectRoute[1])
+    : null
+
+  if (selectedProject) {
+    return <ProjectDetailPage project={selectedProject} />
+  }
+
+  return <PortfolioHome route={route} />
+}
+
+function PortfolioHome({ route }) {
   const heroRef = useRef(null)
   const [isHeaderCompact, setIsHeaderCompact] = useState(false)
   const { scrollYProgress: heroScrollProgress } = useScroll({
@@ -42,15 +57,33 @@ function App() {
     }
   }, [])
 
+  useLayoutEffect(() => {
+    const sectionId = route === '/skills' ? 'skills' : route === '/projects' ? 'projects' : null
+
+    if (sectionId) {
+      const section = document.getElementById(sectionId)
+
+      if (section) {
+        const previousScrollBehavior = document.documentElement.style.scrollBehavior
+
+        document.documentElement.style.scrollBehavior = 'auto'
+        section.scrollIntoView({ block: 'start' })
+        document.documentElement.style.scrollBehavior = previousScrollBehavior
+      }
+    } else if (route === '/') {
+      window.scrollTo({ top: 0 })
+    }
+  }, [route])
+
   return (
     <main>
       <header className={`site-header${isHeaderCompact ? ' compact' : ''}`}>
-        <a className="logo" href="#home">
+        <a className="logo" href="#/">
           JHJH1289
         </a>
         <nav aria-label="Portfolio navigation">
-          <a href="#skills">기술스택</a>
-          <a href="#projects">프로젝트</a>
+          <a href="#/skills">기술스택</a>
+          <a href="#/projects">프로젝트</a>
         </nav>
       </header>
 
@@ -84,7 +117,7 @@ function App() {
               사용자가 필요로 하는 것을 구현하는 개발자를 지향합니다.
             </motion.p>
             <motion.div className="hero-actions" variants={heroTextVariants}>
-              <a className="solid-link" href="#projects">
+              <a className="solid-link" href="#/projects">
                 프로젝트 보기
                 <ArrowUpRight aria-hidden="true" size={18} />
               </a>
@@ -131,6 +164,20 @@ function App() {
       </footer>
     </main>
   )
+}
+
+function useHashRoute() {
+  const readRoute = () => window.location.hash.slice(1) || '/'
+  const [route, setRoute] = useState(readRoute)
+
+  useEffect(() => {
+    const handleHashChange = () => setRoute(readRoute())
+
+    window.addEventListener('hashchange', handleHashChange)
+    return () => window.removeEventListener('hashchange', handleHashChange)
+  }, [])
+
+  return route
 }
 
 const heroTextVariants = {
