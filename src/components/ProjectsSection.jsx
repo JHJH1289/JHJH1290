@@ -1,7 +1,6 @@
 import {
   ArrowUpRight,
   Bot,
-  BrainCircuit,
   Database,
   KeyRound,
   Rocket,
@@ -21,6 +20,7 @@ import htmlIcon from '../assets/svg/HTML5.svg'
 import javascriptIcon from '../assets/svg/JavaScript.svg'
 import javaIcon from '../assets/svg/Java.svg'
 import latexIcon from '../assets/svg/LaTeX.svg'
+import ollamaIcon from '../assets/svg/Ollama.svg'
 import oracleIcon from '../assets/svg/Oracle.svg'
 import postgresIcon from '../assets/svg/PostgresSQL.svg'
 import pythonIcon from '../assets/svg/Python.svg'
@@ -36,11 +36,12 @@ import jdriveFolderMenuImage from '../assets/projects/jdrive-folder-menu.png'
 import jdriveOverviewImage from '../assets/projects/jdrive-overview.png'
 import jdrivePhotoDetailsImage from '../assets/projects/jdrive-photo-details.png'
 import jdrivePhotoViewerImage from '../assets/projects/jdrive-photo-viewer.png'
+import markdownMapsDocumentImage from '../assets/projects/markdown-maps-document.png'
+import markdownMapsOverviewImage from '../assets/projects/markdown-maps-overview.png'
 import stockAiPortfolioImage from '../assets/projects/stock-ai-portfolio.png'
 import stockApiStatusImage from '../assets/projects/stock-api-status.png'
 import stockCompanyAnalysisImage from '../assets/projects/stock-company-analysis.png'
 import stockPortfolioImage from '../assets/projects/stock-portfolio.png'
-import stockPortForwardingImage from '../assets/projects/stock-port-forwarding.png'
 import stockThemeImage from '../assets/projects/stock-theme.png'
 
 const stackIcons = {
@@ -52,6 +53,7 @@ const stackIcons = {
   Java: javaIcon,
   JavaScript: javascriptIcon,
   LaTeX: latexIcon,
+  Ollama: ollamaIcon,
   Oracle: oracleIcon,
   'Oracle DB': oracleIcon,
   PostgreSQL: postgresIcon,
@@ -68,7 +70,6 @@ const stackIcons = {
 
 const categoryIcons = {
   Automation: Bot,
-  Ollama: BrainCircuit,
   JPA: Database,
   JWT: KeyRound,
   Team: UsersRound,
@@ -215,9 +216,9 @@ export const projects = [
       'Spring Boot',
       'Oracle DB',
       'Python',
+      'Ollama',
     ],
     images: [
-      stockPortForwardingImage,
       stockCompanyAnalysisImage,
       stockApiStatusImage,
       stockAiPortfolioImage,
@@ -269,6 +270,7 @@ export const projects = [
       'Google',
       'Vercel',
     ],
+    images: [markdownMapsOverviewImage, markdownMapsDocumentImage],
     url: 'https://github.com/JHJH1289/markdown_maps',
     color: '#a78bfa',
   },

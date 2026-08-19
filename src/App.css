@@ -21,8 +21,9 @@ main {
 }
 
 .site-header {
-  position: sticky;
-  top: 14px;
+  /* Sticky navigation is temporarily disabled. */
+  position: relative;
+  top: auto;
   z-index: 20;
   display: flex;
   align-items: center;
