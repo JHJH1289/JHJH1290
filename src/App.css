@@ -611,6 +611,10 @@ main {
   flex: 0 0 auto;
 }
 
+.stack-row .stack-icon-ollama {
+  filter: invert(1);
+}
+
 .project-detail-page {
   min-height: 100vh;
   padding-bottom: 80px;

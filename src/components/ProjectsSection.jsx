@@ -489,7 +489,14 @@ export function StackIcon({ name }) {
   const CategoryIcon = categoryIcons[name]
 
   if (icon) {
-    return <img src={icon} alt="" aria-hidden="true" />
+    return (
+      <img
+        className={name === 'Ollama' ? 'stack-icon-ollama' : undefined}
+        src={icon}
+        alt=""
+        aria-hidden="true"
+      />
+    )
   }
 
   if (CategoryIcon) {
